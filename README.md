@@ -1,7 +1,5 @@
  <div align="center">
 
-<img src="my-icon.jpg" alt="UI Catalog" width="180" />
-
 # UI Catalog
 
 React と TypeScript で構築した、個人開発の UI コンポーネントカタログです。
