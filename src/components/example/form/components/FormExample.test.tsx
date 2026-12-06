@@ -46,7 +46,9 @@ describe('useExampleForm', () => {
 		);
 		expect(result.current.errors.gender?.message).toBe('性別を選択してください。');
 		expect(result.current.errors.date?.message).toBe('日付を選択してください。');
+		expect(result.current.errors.dateTime?.message).toBe('日時を選択してください。');
 		expect(result.current.errors.dateRange?.message).toBe('期間を選択してください。');
+		expect(result.current.errors.dateTimeRange?.message).toBe('日時範囲を選択してください。');
 		expect(result.current.errors.description?.message).toBe('説明を入力してください。');
 		expect(result.current.errors.attachments?.message).toBe('ファイルを選択してください。');
 		expect(result.current.errors.buttonAttachments?.message).toBe('ファイルを選択してください。');
@@ -110,13 +112,17 @@ describe('useExampleForm', () => {
 			interests: ['programming'],
 			gender: 'other',
 			date,
+			dateTime: date,
 			dateRange: { from: date, to: date },
+			dateTimeRange: { from: date, to: date },
 			description: '説明',
 			attachments: [file],
 			buttonAttachments: [file],
 		};
 
 		expect(FORM_SCHEMA.safeParse({ ...values, dateRange: undefined }).success).toBe(false);
+		expect(FORM_SCHEMA.safeParse({ ...values, dateTime: undefined }).success).toBe(false);
+		expect(FORM_SCHEMA.safeParse({ ...values, dateTimeRange: { from: date } }).success).toBe(false);
 		expect(FORM_SCHEMA.safeParse(values).success).toBe(true);
 	});
 
@@ -139,7 +145,9 @@ describe('useExampleForm', () => {
 			interests: ['programming'],
 			gender: 'other',
 			date,
+			dateTime: date,
 			dateRange: { from: date, to: date },
+			dateTimeRange: { from: date, to: date },
 			description: '説明',
 			attachments: [validFile],
 			buttonAttachments: [validFile],

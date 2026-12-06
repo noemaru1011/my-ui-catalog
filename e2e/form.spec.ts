@@ -21,7 +21,9 @@ test.describe('フォーム例 E2E', () => {
 			'興味のある分野を1つ以上選択してください。',
 			'性別を選択してください。',
 			'日付を選択してください。',
+			'日時を選択してください。',
 			'期間を選択してください。',
+			'日時範囲を選択してください。',
 			'説明を入力してください。',
 			'ファイルを選択してください。',
 		]) {
@@ -29,6 +31,28 @@ test.describe('フォーム例 E2E', () => {
 		}
 
 		await expect(page.getByText('ファイルを選択してください。', { exact: true })).toHaveCount(2);
+	});
+
+	test('日時と日時範囲を選択し、時刻を入力できる', async ({ page }) => {
+		const calendarDates = await page.evaluate(() => {
+			const now = new Date();
+			return [2, 4].map((day) =>
+				new Date(now.getFullYear(), now.getMonth(), day).toLocaleDateString(),
+			);
+		});
+
+		await page.locator('#dateTime').click();
+		await page.locator(`[data-day="${calendarDates[0]}"]`).click();
+		await page.getByLabel('日時 - time').fill('14:30');
+		await expect(page.getByLabel('日時 - time')).toHaveValue('14:30');
+
+		await page.locator('#dateTimeRange').click();
+		await page.locator(`[data-day="${calendarDates[0]}"]`).click();
+		await page.locator(`[data-day="${calendarDates[1]}"]`).click();
+		await page.getByLabel('日時範囲 - start time').fill('09:15');
+		await page.getByLabel('日時範囲 - end time').fill('17:45');
+		await expect(page.getByLabel('日時範囲 - start time')).toHaveValue('09:15');
+		await expect(page.getByLabel('日時範囲 - end time')).toHaveValue('17:45');
 	});
 
 	test('D&D版とボタン版でそれぞれファイルを添付できる', async ({ page }) => {

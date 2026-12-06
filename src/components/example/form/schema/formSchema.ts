@@ -33,6 +33,9 @@ export function createFormSchema(t: TFunction<'example'>) {
 		date: z.date({
 			message: t('story.form.errorDate'),
 		}),
+		dateTime: z.date({
+			message: t('story.form.errorDateTime'),
+		}),
 		dateRange: z
 			.object({
 				from: z.date(),
@@ -41,6 +44,15 @@ export function createFormSchema(t: TFunction<'example'>) {
 			.optional()
 			.refine((value) => value?.from && value?.to, {
 				message: t('story.form.errorPeriod'),
+			}),
+		dateTimeRange: z
+			.object({
+				from: z.date(),
+				to: z.date().optional(),
+			})
+			.optional()
+			.refine((value) => value?.from && value?.to, {
+				message: t('story.form.errorDateTimeRange'),
 			}),
 		description: z.string().min(1, t('story.form.errorDescription')),
 		attachments: attachmentsSchema,
@@ -87,7 +99,9 @@ export const DEFAULT_FORM_VALUES = {
 	agreement: [],
 	interests: [],
 	gender: '',
+	dateTime: undefined,
 	dateRange: undefined,
+	dateTimeRange: undefined,
 	description: '',
 	attachments: [],
 	buttonAttachments: [],
