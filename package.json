@@ -114,9 +114,10 @@
 		"@swc/core@1.16.22": true
 	},
 	"overrides": {
+		"minimatch": "11.0.10",
+		"glob": "15.0.0",
 		"@joshwooding/vite-plugin-react-docgen-typescript": {
 			"glob": "^14.0.2"
-		},
-		"minimatch": "11.0.4"
+		}
 	}
 }

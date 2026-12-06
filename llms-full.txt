@@ -250,12 +250,11 @@ Use the higher-level Elements and Layouts exports when they satisfy the use case
 
 The package entry point also exports:
 
-- Theme Provider
-- i18n configuration
-- data-table-features
-- utility functions
+- `ThemeProvider` and `useTheme` from the theme provider
+- `features` and `DataTableFeatures` from `src/lib/data-table-features.ts`
+- `cn` from `src/lib/utils.ts`
 
-Refer to `src/index.ts` and the corresponding source files for exact export names and signatures.
+The entry point imports `src/i18n/index.ts`, which initializes i18next when the package entry point is loaded. It does not re-export the i18n instance. Check `src/index.ts` and the corresponding source files for exact export names and signatures. A component implementation is not part of the public API unless it is re-exported from the entry point.
 
 ## 5. Button
 
@@ -364,11 +363,11 @@ Prefer these semantic layers when implementing overlays, dialogs, popovers, noti
 
 ## 7. Internationalization (i18n)
 
-The i18n configuration is defined in:
+The package initializes i18next from:
 
 - `src/i18n/index.ts`
 
-The library uses:
+The internal configuration uses:
 
 - i18next
 - i18next-browser-languagedetector
@@ -376,7 +375,6 @@ The library uses:
 
 Configuration:
 
-- Default language: Japanese (`ja`)
 - Fallback language: Japanese (`ja`)
 - Default namespace: `common`
 - Namespaces:
@@ -389,9 +387,9 @@ Language detection:
 - localStorage
 - Browser navigator
 
-Detected language settings are cached in localStorage.
+The language detector checks localStorage first, then the browser navigator, and caches the detected language in localStorage. The i18n instance and bundled resources are internal; they are not named exports from `@noemaru1011/ui`.
 
-Refer to the i18n source and exported API for the exact initialization and integration procedure.
+Components using `react-i18next` expect the package's i18next initialization to have run. The package root import evaluates this initialization; the host application should not assume an exported i18n instance is available.
 
 ## 8. Basic Usage
 
@@ -445,7 +443,7 @@ Important source locations:
 | `src/components/elements/` | Higher-level reusable components |
 | `src/components/layouts/` | Layout components |
 | `src/components/ui/` | Low-level UI primitives |
-| `src/components/providers/theme-provider/` | Theme provider |
+| `src/components/providers/theme-provider.tsx` | Theme provider |
 | `src/i18n/` | Internationalization |
 | `src/index.css` | Global styles and design tokens |
 | `src/stories/` | Storybook documentation and examples |
@@ -477,6 +475,7 @@ When generating code using this library, follow these rules:
 8. Reuse the library's theme tokens and semantic styles.
 9. Prefer the existing i18n configuration for translated text.
 10. Use Storybook as a visual reference, not as a replacement for TypeScript API definitions.
+11. Treat only names re-exported from `src/index.ts` as public. A source file's presence alone does not make its component importable from the package.
 
 ## 12. Source of Truth
 
