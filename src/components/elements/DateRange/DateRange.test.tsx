@@ -9,13 +9,15 @@ import { DateRange } from './DateRange';
 vi.mock('@/components/ui/calendar', () => ({
 	// biome-ignore lint/style/useNamingConvention: Must match the named export.
 	Calendar: ({
+		className,
 		onSelect: handleSelect,
 		numberOfMonths,
 	}: {
+		className?: string;
 		onSelect?: (range: DateRangeType | undefined) => void;
 		numberOfMonths?: number;
 	}) => (
-		<div data-testid="calendar" data-months={numberOfMonths}>
+		<div data-testid="calendar" data-months={numberOfMonths} className={className}>
 			<button
 				type="button"
 				onClick={() =>
@@ -130,6 +132,16 @@ describe('DateRange', () => {
 		await user.click(screen.getByRole('button', { name: '対象期間' }));
 
 		expect(screen.getByTestId('calendar')).toHaveAttribute('data-months', '1');
+	});
+
+	it('カレンダーの背景を Popover に合わせて透明化する', async () => {
+		const user = userEvent.setup();
+
+		render(<DateRange id="period" label="対象期間" />);
+
+		await user.click(screen.getByRole('button', { name: '対象期間' }));
+
+		expect(screen.getByTestId('calendar')).toHaveClass('bg-transparent');
 	});
 
 	it('日付選択時に onChange を選択範囲とともに呼び出す', async () => {
