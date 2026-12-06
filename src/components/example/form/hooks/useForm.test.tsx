@@ -41,9 +41,14 @@ vi.mock('react-hook-form', async (importOriginal) => {
 						interests: ['programming'],
 						gender: 'other',
 						date: new Date('2026-01-01T00:00:00.000Z'),
+						dateTime: new Date('2026-01-01T12:30:00.000Z'),
 						dateRange: {
 							from: new Date('2026-01-01T00:00:00.000Z'),
 							to: new Date('2026-01-02T00:00:00.000Z'),
+						},
+						dateTimeRange: {
+							from: new Date('2026-01-01T12:30:00.000Z'),
+							to: new Date('2026-01-02T18:45:00.000Z'),
 						},
 						description: 'Description',
 						attachments: [new File(['file'], 'document.pdf')],

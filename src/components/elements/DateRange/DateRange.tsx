@@ -98,6 +98,7 @@ export function DateRange({
 
 					<PopoverContent className="w-auto p-0" align="start">
 						<Calendar
+							className="bg-transparent"
 							mode="range"
 							selected={value}
 							onSelect={onChange}

@@ -84,6 +84,7 @@ export function DatePicker({
 
 					<PopoverContent aria-label={label} className="w-auto p-0" align="start">
 						<Calendar
+							className="bg-transparent"
 							mode="single"
 							selected={value}
 							onSelect={onChange}

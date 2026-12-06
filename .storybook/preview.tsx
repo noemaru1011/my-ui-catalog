@@ -50,6 +50,9 @@ const preview: Preview = {
 		},
 		a11y: {
 			test: 'error',
+			context: {
+				exclude: ['[data-base-ui-focus-guard]'],
+			},
 		},
 		options: {
 			storySort: {

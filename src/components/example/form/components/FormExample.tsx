@@ -6,6 +6,8 @@ import { Combobox } from '@/components/elements/Combobox/Combobox';
 import { ComboboxMultiple } from '@/components/elements/ComboboxMultiple/ComboboxMultiple';
 import { DatePicker } from '@/components/elements/DatePicker/DatePicker';
 import { DateRange } from '@/components/elements/DateRange/DateRange';
+import { DateTimePicker } from '@/components/elements/DateTimePicker/DateTimePicker';
+import { DateTimeRange } from '@/components/elements/DateTimeRange/DateTimeRange';
 import { FileUpload } from '@/components/elements/FileUpload/FileUpload';
 import { FileUploadButton } from '@/components/elements/FileUploadButton/FileUploadButton';
 import { Heading } from '@/components/elements/Heading/Heading';
@@ -146,6 +148,40 @@ export function FormExample({ register, control, errors, onSubmit, isPending }: 
 									<DateRange
 										id={field.name}
 										label={t('story.form.period')}
+										required
+										value={field.value}
+										onChange={field.onChange}
+										error={fieldState.error?.message}
+									/>
+								)}
+							/>
+						</Container>
+
+						<Container width="lg">
+							<Controller
+								name="dateTime"
+								control={control}
+								render={({ field, fieldState }) => (
+									<DateTimePicker
+										id={field.name}
+										label={t('story.form.dateTime')}
+										required
+										value={field.value}
+										onChange={field.onChange}
+										error={fieldState.error?.message}
+									/>
+								)}
+							/>
+						</Container>
+
+						<Container width="lg">
+							<Controller
+								name="dateTimeRange"
+								control={control}
+								render={({ field, fieldState }) => (
+									<DateTimeRange
+										id={field.name}
+										label={t('story.form.dateTimeRange')}
 										required
 										value={field.value}
 										onChange={field.onChange}
