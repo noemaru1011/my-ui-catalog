@@ -5,6 +5,8 @@ export * from './Combobox/Combobox';
 export * from './ComboboxMultiple/ComboboxMultiple';
 export * from './DatePicker/DatePicker';
 export * from './DateRange/DateRange';
+export * from './DateTimePicker/DateTimePicker';
+export * from './DateTimeRange/DateTimeRange';
 export * from './DescriptionList/DescriptionList';
 export * from './Disclosure/Disclosure';
 export * from './FileUpload/FileUpload';
